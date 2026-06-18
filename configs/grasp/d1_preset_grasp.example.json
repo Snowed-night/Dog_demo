@@ -1,0 +1,24 @@
+{
+  "open_gripper_angle": 0,
+  "close_gripper_angle": 50,
+  "pre_grasp": {
+    "mode": 1,
+    "angle0": 30,
+    "angle1": 20,
+    "angle2": -40,
+    "angle3": 0,
+    "angle4": 30,
+    "angle5": 0,
+    "angle6": 0
+  },
+  "place": {
+    "mode": 1,
+    "angle0": 0,
+    "angle1": -40,
+    "angle2": 50,
+    "angle3": 0,
+    "angle4": 20,
+    "angle5": 0,
+    "angle6": 0
+  }
+}

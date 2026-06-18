@@ -1,0 +1,44 @@
+# Runtime outputs
+logs/
+runtime/
+.claude/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# C/C++ build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Large generated artifacts
+data/maps/*.pcd
+data/videos/*
+!data/videos/README.md
+data/test_images/result/
+data/sim_assets/generated/
+*.bag
+*.db3
+*.engine
+*.pt
+*.pth
+
+# Third-party SDKs and simulators are restored from upstream/download notes.
+third_party/IsaacLab/
+third_party/unitree_sdk2/
+third_party/Robot_arm/
+!third_party/README.md
+IsaacLab
+Robot_arm
+unitree_sdk2
+
+# OS/editor
+.DS_Store
+Thumbs.db

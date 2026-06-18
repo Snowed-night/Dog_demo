@@ -1,0 +1,8 @@
+model: yolov8n.engine
+classes:
+  - bottle
+  - cup
+confidence_threshold: 0.35
+image_width: 1280
+image_height: 720
+center_tolerance_px: 80
