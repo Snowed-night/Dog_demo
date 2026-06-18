@@ -9,7 +9,7 @@
 YOLO-World 已复现过，但不作为第一版主线，原因见：
 
 ```text
-docs/technical_route.md
+experiments/yolo_world/README.md
 ```
 
 ## 第一版测试目标

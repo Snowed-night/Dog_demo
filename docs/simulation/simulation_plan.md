@@ -2,9 +2,9 @@
 
 仿真阶段的目标是先证明任务流程，不在第一版解决所有真实抓取误差。
 
-## 当前 MVP
+## 当前仿真实现
 
-当前仿真 MVP 已经按以下方式组织：
+当前仿真演示已经按以下方式组织：
 
 ```text
 apps/sim_visual_demo/dogwalk_demo_logic.py
@@ -20,12 +20,20 @@ scripts/run_dogwalk_visual_demo.sh
 -> 返回原点 -> 放置水瓶 -> 结束
 ```
 
+画面包含：
+
+1. 简化室内房间边界。
+2. 固定路线点。
+3. 起点、桌前导航点和放置区标记。
+4. 桌子、水瓶、Go2 和 D1 机械臂代理。
+
 ## 当前实现边界
 
 1. Go2 使用固定航点插值表达导航结果。
 2. 水瓶检测使用仿真真值代理，输出结构参考后续 YOLO 检测结果。
 3. D1 机械臂使用几何代理表达抓取动作节奏。
 4. 当前不做真实 SLAM 全量仿真，不做复杂物理抓取闭环。
+5. 仿真配置集中在 `configs/sim/dogwalk_visual_demo.example.json`。
 
 ## 运行方式
 
@@ -33,6 +41,7 @@ scripts/run_dogwalk_visual_demo.sh
 
 ```bash
 ./scripts/check_sim_env.sh
+./scripts/check_visual_demo_assets.sh
 ```
 
 运行视觉演示：
@@ -84,6 +93,7 @@ TERM=xterm ./isaaclab.sh --install
 
 ```bash
 ./scripts/check_sim_env.sh
+./scripts/check_visual_demo_assets.sh
 ./scripts/run_dogwalk_visual_demo.sh
 ```
 

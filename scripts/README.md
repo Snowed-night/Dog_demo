@@ -8,6 +8,7 @@
 | --- | --- |
 | `check_network.sh` | 检查 Go2、Jetson、MID-360 等设备网络连通性 |
 | `check_sim_env.sh` | 检查 IsaacLab、Isaac Sim、GPU、Vulkan 和 Go2 任务 |
+| `check_visual_demo_assets.sh` | 检查仿真可视化演示的项目内文件是否齐全 |
 | `build_unitree_sdk2.sh` | 构建 Unitree SDK2 |
 | `build_unitree_hardware_bridge.sh` | 构建 Dogwalk 实机硬件桥 |
 | `run_task_dry_run.sh` | 在无硬件环境运行主状态机 dry-run |

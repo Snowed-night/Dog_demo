@@ -7,7 +7,7 @@
 | 文件 | 作用 |
 | --- | --- |
 | `dogwalk_demo_logic.py` | 不依赖 Isaac Sim 的纯逻辑层，包含状态枚举、航点插值、真值检测代理等 |
-| `dogwalk_visual_demo.py` | Isaac Sim 场景入口，创建 Go2、桌子、水瓶和 D1 机械臂代理并播放演示流程 |
+| `dogwalk_visual_demo.py` | Isaac Sim 场景入口，创建房间、路线标记、Go2、桌子、水瓶和 D1 机械臂代理并播放演示流程 |
 
 ## 运行方式
 
@@ -30,3 +30,4 @@ configs/sim/dogwalk_visual_demo.example.json
 1. Go2 导航使用固定航点插值。
 2. 水瓶识别使用仿真真值代理，后续可替换为相机和 YOLO。
 3. D1 机械臂先使用几何代理表达抓取动作，后续可替换为 D1 URDF/USD。
+4. 放置点已配置为可视化区域，演示结尾会把水瓶放回指定位置。

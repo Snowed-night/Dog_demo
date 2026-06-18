@@ -14,7 +14,7 @@ apps/
 configs/
 data/sim_assets/*/README.txt
 docs/
-experiments/*/README.md
+experiments/
 scripts/
 third_party/README.md
 ```
@@ -49,10 +49,10 @@ third_party/README.md
 
 ## 笔记和实验资料
 
-原始 3DGS、YOLO-World 笔记不作为主线代码依赖。当前仓库只保留必要说明和路线判断，详见：
+原始 3DGS、YOLO-World 和 IsaacLab RL 记录不作为主线代码依赖。相关说明统一放在：
 
 ```text
-docs/technical_route.md
+experiments/
 ```
 
 如果需要向导师发送完整复现实验材料，可以单独打包原始笔记，不建议混入代码仓库。

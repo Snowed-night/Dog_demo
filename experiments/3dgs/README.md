@@ -1,21 +1,18 @@
 # 3DGS 实验
 
-本目录用于后续保存 3D Gaussian Splatting 相关复现实验。
+本目录保存 3D Gaussian Splatting 相关复现记录。
 
-当前判断：
+## 当前结论
 
-1. 3DGS 不作为实机 SLAM 主线。
-2. 第一版实机导航使用 Unitree SLAM + MID-360。
-3. 3DGS 可作为后续场景展示、环境重建或汇报材料。
+3DGS 不进入第一版主线。主线 SLAM 使用 Unitree SLAM + MID-360。
 
-原始复现笔记摘要见：
+## 原因
 
-```text
-docs/archive/3dgs_reproduction.odt
-```
+- 3DGS 主要服务高质量场景重建和展示，不直接提供导航需要的实时位姿、可通行区域和避障接口。
+- 当前项目已经有 MID-360 和 Unitree SLAM API，实机导航优先使用官方接口。
+- 3DGS 的数据采集、训练和显存要求会增加演示不确定性。
 
-技术取舍说明见：
+## 保留内容
 
-```text
-docs/technical_route.md
-```
+- `notes.md`：复现记录摘要和后续展示用途。
+

@@ -30,21 +30,15 @@ INIT
 
 ## 代码架构
 
-建议主状态机后续放在：
+当前主线代码已经按以下方式落地：
 
-```text
-apps/dogwalk_state_machine/
-```
-
-建议模块：
-
-| 模块 | 作用 |
+| 目录 | 作用 |
 | --- | --- |
-| `navigation_client` | 封装 SLAM 建图、加载地图和目标点导航 |
-| `vision_client` | 封装相机取图和水瓶/水杯检测 |
-| `motion_client` | 封装 Go2 高层运动控制 |
-| `arm_client` | 封装 D1 机械臂控制 |
-| `task_state_machine` | 编排任务状态、超时、失败处理和急停 |
+| `apps/dogwalk_state_machine/` | 主状态机和可替换后端接口 |
+| `apps/sim_visual_demo/` | Isaac Sim 可视化仿真场景 |
+| `apps/unitree_hardware_bridge/` | Unitree SLAM、Go2、D1 机械臂实机桥 |
+| `configs/task/` | 主状态机统一配置 |
+| `configs/sim/` | 仿真场景配置 |
 
 ## 里程碑
 
@@ -52,7 +46,7 @@ apps/dogwalk_state_machine/
 
 - [x] 整理目录结构
 - [x] 明确 GitHub 上传范围
-- [x] 整理技术路线判断
+- [x] 明确主线方案和非主线实验归档位置
 - [x] 建立仿真演示代码入口
 
 ### M1：仿真演示
@@ -60,6 +54,7 @@ apps/dogwalk_state_machine/
 - [x] 搭建固定路线仿真演示骨架
 - [x] 加入桌子、水瓶和 D1 机械臂代理
 - [x] 加入真值辅助水瓶检测代理
+- [x] 加入房间、路线点、桌前点和放置区可视化
 - [ ] 在 A6000 上运行并录制演示视频
 - [ ] 后续替换真实 D1 USD 或更精细道具资产
 
@@ -93,10 +88,14 @@ apps/dogwalk_state_machine/
 - [ ] 加入人工接管和急停流程
 - [ ] 录制仿真和实机演示视频
 
-## 技术取舍
+## 当前主线
 
-3DGS、YOLO-World、IsaacLab RL 暂不进入第一版主线，详细理由见：
+第一版主线固定为：
 
 ```text
-docs/technical_route.md
+Unitree SLAM + MID-360 建图/导航
+轻量 YOLO / TensorRT 识别 bottle/cup
+固定点导航 + D1 预设抓取
 ```
+
+非主线实验记录统一放在 `experiments/`。

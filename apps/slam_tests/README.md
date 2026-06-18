@@ -4,7 +4,7 @@
 
 ## 目标
 
-第一版实机主线不使用 3DGS 做 SLAM，而是使用 Go2 + MID-360 + Unitree SLAM API 完成建图和目标点导航。
+第一版实机主线使用 Go2 + MID-360 + Unitree SLAM API 完成建图和目标点导航。
 
 ## 需要封装的接口
 
@@ -23,5 +23,5 @@
 ```text
 docs/reference/unitree_docs/SLAM.md
 docs/reference/unitree_docs/unitree_docs.md
-docs/technical_route.md
+experiments/3dgs/README.md
 ```

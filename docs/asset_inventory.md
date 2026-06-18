@@ -7,7 +7,8 @@
 | 目录/文件 | 作用 |
 | --- | --- |
 | `apps/sim_visual_demo/` | Isaac Sim 仿真演示代码 |
-| `apps/dogwalk_state_machine/` | 后续实机和仿真共用状态机入口 |
+| `apps/dogwalk_state_machine/` | 实机和仿真共用状态机入口 |
+| `apps/unitree_hardware_bridge/` | Unitree SLAM、Go2 和 D1 机械臂硬件桥 |
 | `apps/go2_motion_tests/` | Go2 高层运动测试 |
 | `apps/d1_arm_tests/` | D1 机械臂单项测试 |
 | `apps/slam_tests/` | Unitree SLAM API 测试占位 |
@@ -19,7 +20,6 @@
 | 文件 | 作用 |
 | --- | --- |
 | `docs/project_plan.md` | 项目总体流程和里程碑 |
-| `docs/technical_route.md` | 3DGS、YOLO-World、IsaacLab RL 技术取舍 |
 | `docs/simulation/simulation_plan.md` | 仿真演示计划 |
 | `docs/real_robot/real_robot_plan.md` | 实机演示计划 |
 | `docs/github_publish_plan.md` | GitHub 上传范围说明 |
@@ -33,6 +33,8 @@
 | `experiments/3dgs/` | 3DGS 复现实验占位，不进第一版主线 |
 | `experiments/yolo_world/` | YOLO-World 复现实验占位，不进第一版主线 |
 | `experiments/isaaclab_rl/` | IsaacLab RL 实验占位，不进第一版实机主线 |
+
+非主线方案的取舍原因只保存在对应实验目录，主线文档不重复展开。
 
 ## 第三方依赖
 

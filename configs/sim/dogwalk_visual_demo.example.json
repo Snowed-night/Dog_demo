@@ -1,5 +1,9 @@
 {
   "world": {
+    "room_size": [4.2, 2.8, 1.8],
+    "home_marker_pose": [0.0, 0.0, 0.015],
+    "place_pose": [0.45, -0.45, 0.16],
+    "place_size": [0.42, 0.32, 0.04],
     "table_pose": [2.75, 0.0, 0.55],
     "table_size": [0.9, 0.65, 0.08],
     "bottle_pose": [2.55, 0.0, 0.98],

@@ -67,6 +67,10 @@ from apps.sim_visual_demo.dogwalk_demo_logic import (  # noqa: E402
 class DemoWorldConfig:
     """Isaac 场景中桌子、水瓶和导航参数。"""
 
+    room_size: tuple[float, float, float]
+    home_marker_pose: tuple[float, float, float]
+    place_pose: tuple[float, float, float]
+    place_size: tuple[float, float, float]
     table_pose: tuple[float, float, float]
     table_size: tuple[float, float, float]
     bottle_pose: tuple[float, float, float]
@@ -183,6 +187,10 @@ def load_demo_config(path: Path) -> DemoWorldConfig:
     detector = raw["detector"]
     timeline = TimelineSpec(**raw.get("timeline", {}))
     return DemoWorldConfig(
+        room_size=tuple(float(v) for v in world.get("room_size", [4.2, 2.8, 1.8])),
+        home_marker_pose=tuple(float(v) for v in world.get("home_marker_pose", [0.0, 0.0, 0.015])),
+        place_pose=tuple(float(v) for v in world.get("place_pose", [0.45, -0.45, 0.16])),
+        place_size=tuple(float(v) for v in world.get("place_size", [0.42, 0.32, 0.04])),
         table_pose=tuple(float(v) for v in world["table_pose"]),
         table_size=tuple(float(v) for v in world["table_size"]),
         bottle_pose=tuple(float(v) for v in world["bottle_pose"]),
@@ -206,6 +214,9 @@ def design_scene(cfg: DemoWorldConfig) -> tuple[Articulation, ArmProxy]:
         "/World/Light", sim_utils.DomeLightCfg(intensity=2800.0, color=(0.78, 0.78, 0.72))
     )
     sim_utils.create_prim("/World/DogwalkDemo", "Xform")
+
+    create_room(cfg)
+    create_navigation_markers(cfg)
 
     table_cfg = sim_utils.CuboidCfg(
         size=cfg.table_size,
@@ -234,6 +245,66 @@ def design_scene(cfg: DemoWorldConfig) -> tuple[Articulation, ArmProxy]:
     robot = Articulation(UNITREE_GO2_CFG.replace(prim_path="/World/DogwalkDemo/Go2"))
     arm = ArmProxy("/World/DogwalkDemo/D1ArmProxy")
     return robot, arm
+
+
+def create_room(cfg: DemoWorldConfig) -> None:
+    """创建简化室内房间，让演示画面有明确边界。"""
+
+    room_x, room_y, room_z = cfg.room_size
+    wall_color = (0.72, 0.72, 0.68)
+    wall_cfg = sim_utils.CuboidCfg(
+        size=(room_x, 0.04, room_z),
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=wall_color),
+    )
+    wall_cfg.func("/World/DogwalkDemo/WallBack", wall_cfg, translation=(room_x * 0.5, room_y * 0.5, room_z * 0.5))
+    wall_cfg.func("/World/DogwalkDemo/WallFront", wall_cfg, translation=(room_x * 0.5, -room_y * 0.5, room_z * 0.5))
+
+    side_wall_cfg = sim_utils.CuboidCfg(
+        size=(0.04, room_y, room_z),
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=wall_color),
+    )
+    side_wall_cfg.func("/World/DogwalkDemo/WallLeft", side_wall_cfg, translation=(-0.3, 0.0, room_z * 0.5))
+    side_wall_cfg.func("/World/DogwalkDemo/WallRight", side_wall_cfg, translation=(room_x - 0.3, 0.0, room_z * 0.5))
+
+
+def create_navigation_markers(cfg: DemoWorldConfig) -> None:
+    """创建起点、桌前点、路线点和最终放置区标记。"""
+
+    marker_cfg = sim_utils.CylinderCfg(
+        radius=0.055,
+        height=0.015,
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.06, 0.46, 0.22)),
+    )
+    marker_cfg.func("/World/DogwalkDemo/HomeMarker", marker_cfg, translation=cfg.home_marker_pose)
+
+    table_marker_cfg = sim_utils.CylinderCfg(
+        radius=0.06,
+        height=0.015,
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.92, 0.62, 0.12)),
+    )
+    table_marker_cfg.func(
+        "/World/DogwalkDemo/TableNavMarker",
+        table_marker_cfg,
+        translation=(cfg.table_nav_pose.x, cfg.table_nav_pose.y, 0.015),
+    )
+
+    place_cfg = sim_utils.CuboidCfg(
+        size=cfg.place_size,
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.18, 0.52, 0.58)),
+    )
+    place_cfg.func("/World/DogwalkDemo/PlacePad", place_cfg, translation=cfg.place_pose)
+
+    route_cfg = sim_utils.CylinderCfg(
+        radius=0.025,
+        height=0.012,
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.1, 0.1, 0.1)),
+    )
+    for index, waypoint in enumerate(cfg.waypoints_to_table):
+        route_cfg.func(
+            f"/World/DogwalkDemo/RoutePoint{index}",
+            route_cfg,
+            translation=(waypoint.x, waypoint.y, 0.018),
+        )
 
 
 def run_demo(sim: sim_utils.SimulationContext, robot: Articulation, arm: ArmProxy, cfg: DemoWorldConfig) -> None:
@@ -267,7 +338,7 @@ def run_demo(sim: sim_utils.SimulationContext, robot: Articulation, arm: ArmProx
             bottle_attached = detection is not None or bottle_attached
         if sample.phase == DemoPhase.PLACE and sample.phase_progress > 0.70:
             bottle_attached = False
-            bottle_home_pose = add3((robot_pose.x, robot_pose.y, 0.0), (0.35, 0.0, cfg.bottle_pose[2]))
+            bottle_home_pose = (cfg.place_pose[0], cfg.place_pose[1], cfg.place_pose[2] + cfg.bottle_height * 0.5)
 
         if bottle_attached:
             set_xform_pose("/World/DogwalkDemo/Bottle", grip_center, robot_pose.yaw)

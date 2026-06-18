@@ -18,8 +18,8 @@ SLAM 建图/定位 -> 导航到桌前 -> 识别水瓶/水杯 -> 机械臂抓取
 apps/          自己写的主线代码和单项测试
 configs/       仿真、SLAM、视觉、抓取等配置样例
 data/          地图、标定、仿真资产占位说明
-docs/          项目说明、技术路线、硬件资料和实施计划
-experiments/   3DGS、YOLO-World、IsaacLab RL 等实验占位
+docs/          主线项目说明、硬件资料和实施计划
+experiments/   3DGS、YOLO-World、IsaacLab RL 等非主线实验记录
 scripts/       检查、构建和运行脚本
 third_party/   第三方依赖恢复说明，大仓库本体不上传
 ```
@@ -32,9 +32,9 @@ third_party/   第三方依赖恢复说明，大仓库本体不上传
 | `apps/unitree_hardware_bridge/` | 实机硬件桥，封装 Unitree SLAM、Go2、D1 机械臂接口 |
 | `configs/task/dogwalk_task.example.json` | 主任务统一配置 |
 | `docs/project_plan.md` | 项目总体流程和里程碑 |
-| `docs/technical_route.md` | 3DGS、YOLO-World、IsaacLab RL 是否进入主线的判断 |
 | `docs/simulation/simulation_plan.md` | 仿真演示方案 |
 | `docs/real_robot/real_robot_plan.md` | 实机演示方案 |
+| `experiments/` | 非主线方案复现记录和取舍说明 |
 | `docs/github_publish_plan.md` | GitHub 上传范围和大依赖恢复方式 |
 | `third_party/README.md` | IsaacLab、Isaac Sim、Unitree SDK2、D1 资源恢复说明 |
 

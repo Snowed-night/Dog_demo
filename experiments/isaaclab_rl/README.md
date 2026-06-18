@@ -1,21 +1,18 @@
 # IsaacLab RL 实验
 
-本目录用于后续保存 IsaacLab 强化学习训练实验。
+本目录保存 IsaacLab 强化学习训练记录。
 
-当前判断：
+## 当前结论
 
-1. IsaacLab RL 不作为实机主运动控制。
-2. 实机演示优先使用 Unitree 高层控制、SLAM 目标点导航和人工可解释状态机。
-3. RL 训练结果可作为运动强化尝试、仿真展示或汇报材料。
+IsaacLab RL 不进入第一版实机运动控制主线。主线运动使用 Unitree SLAM 目标点导航和高层状态机。
 
-已有记录见：
+## 原因
 
-```text
-docs/simulation/isaaclab_rl_notes.md
-```
+- 实机演示需要稳定、可解释、可急停的控制链路。
+- SLAM 目标点导航已经能覆盖固定点取物演示。
+- RL 策略上真机需要额外安全验证，不适合作为第一版演示依赖。
 
-技术取舍说明见：
+## 保留内容
 
-```text
-docs/technical_route.md
-```
+- `notes.md`：Go2 运动强化训练记录。
+
