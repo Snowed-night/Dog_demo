@@ -28,6 +28,9 @@ third_party/   第三方依赖恢复说明，大仓库本体不上传
 
 | 文件 | 作用 |
 | --- | --- |
+| `apps/dogwalk_state_machine/` | 主状态机，实现导航、识别、抓取、返航、放置 |
+| `apps/unitree_hardware_bridge/` | 实机硬件桥，封装 Unitree SLAM、Go2、D1 机械臂接口 |
+| `configs/task/dogwalk_task.example.json` | 主任务统一配置 |
 | `docs/project_plan.md` | 项目总体流程和里程碑 |
 | `docs/technical_route.md` | 3DGS、YOLO-World、IsaacLab RL 是否进入主线的判断 |
 | `docs/simulation/simulation_plan.md` | 仿真演示方案 |
@@ -36,6 +39,12 @@ third_party/   第三方依赖恢复说明，大仓库本体不上传
 | `third_party/README.md` | IsaacLab、Isaac Sim、Unitree SDK2、D1 资源恢复说明 |
 
 ## 仿真运行
+
+先在无硬件环境跑通主状态机：
+
+```bash
+./scripts/run_task_dry_run.sh
+```
 
 先检查环境：
 
@@ -65,10 +74,20 @@ third_party/   第三方依赖恢复说明，大仓库本体不上传
 ./scripts/build_unitree_sdk2.sh
 ```
 
-运行已有 Go2 运动测试：
+构建实机硬件桥：
 
 ```bash
-sudo ./third_party/unitree_sdk2/build/bin/app enp5s0
+./scripts/build_unitree_hardware_bridge.sh
+```
+
+实机主状态机入口：
+
+```bash
+python3 -m apps.dogwalk_state_machine \
+  --config configs/task/dogwalk_task.example.json \
+  --backend unitree \
+  --iface enp5s0 \
+  --bridge build/unitree_hardware_bridge/dogwalk_unitree_bridge
 ```
 
 ## 开发约定

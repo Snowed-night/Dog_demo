@@ -1,0 +1,75 @@
+{
+  "slam": {
+    "map_path": "/home/unitree/dogwalk_demo.pcd"
+  },
+  "vision": {
+    "model": "models/yolov8n.engine",
+    "camera_index": 0,
+    "confidence_threshold": 0.35,
+    "image_width": 1280,
+    "image_height": 720
+  },
+  "grasp": {
+    "open_gripper_angle": 0,
+    "close_gripper_angle": 50,
+    "lift_pose": {
+      "mode": 1,
+      "angle0": 20,
+      "angle1": 10,
+      "angle2": -20,
+      "angle3": 0,
+      "angle4": 20,
+      "angle5": 0,
+      "angle6": 0
+    }
+  },
+  "goal": {
+    "home_pose": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "q_x": 0.0,
+      "q_y": 0.0,
+      "q_z": 0.0,
+      "q_w": 1.0
+    },
+    "table_pose": {
+      "x": 2.0,
+      "y": 0.0,
+      "z": 0.0,
+      "q_x": 0.0,
+      "q_y": 0.0,
+      "q_z": 0.0,
+      "q_w": 1.0
+    },
+    "bottle_place_pose": {
+      "x": 0.6,
+      "y": -0.3,
+      "z": 0.0,
+      "q_x": 0.0,
+      "q_y": 0.0,
+      "q_z": 0.0,
+      "q_w": 1.0
+    },
+    "grasp_pose": {
+      "mode": 1,
+      "angle0": 30,
+      "angle1": 20,
+      "angle2": -40,
+      "angle3": 0,
+      "angle4": 30,
+      "angle5": 0,
+      "angle6": 0
+    },
+    "place_pose": {
+      "mode": 1,
+      "angle0": 0,
+      "angle1": -40,
+      "angle2": 50,
+      "angle3": 0,
+      "angle4": 20,
+      "angle5": 0,
+      "angle6": 0
+    }
+  }
+}

@@ -1,23 +1,48 @@
 # 主状态机
 
-本目录用于后续实现仿真和实机共用的任务编排逻辑。
+本目录实现 Dogwalk 项目的主任务编排逻辑。
 
-## 建议模块
+## 文件内容
 
-| 模块 | 作用 |
+| 文件 / 目录 | 作用 |
 | --- | --- |
-| `navigation_client/` | 封装 Unitree SLAM 建图、加载地图、目标点导航接口 |
-| `vision_client/` | 封装相机取图和水瓶/水杯检测接口 |
-| `motion_client/` | 封装 Go2 SportClient 的站立、移动、停止等动作 |
-| `arm_client/` | 封装 D1 机械臂使能、归零、关节动作和夹爪动作 |
-| `task_state_machine/` | 编排 INIT、NAV_TO_TABLE、SEARCH_OBJECT、GRASP 等状态 |
+| `__main__.py` | 命令行入口，支持 dry-run 和实机后端 |
+| `models.py` | 位姿、检测结果、任务状态等数据模型 |
+| `interfaces.py` | 导航、视觉、机械臂后端协议 |
+| `task_runner.py` | 主状态机，实现到桌前、识别、抓取、返航、放置 |
+| `backends/dry_run.py` | 无硬件模拟后端 |
+| `backends/unitree_bridge.py` | 调用 C++ 硬件桥的实机后端 |
+| `backends/yolo_tensorrt.py` | YOLO / TensorRT 视觉后端 |
 
-## 当前状态
+## 本地验证
 
-当前主状态机还未正式实现。仿真中可复用的状态名和基础逻辑已经放在：
-
-```text
-apps/sim_visual_demo/dogwalk_demo_logic.py
+```bash
+python3 -m apps.dogwalk_state_machine \
+  --config configs/task/dogwalk_task.example.json \
+  --backend dry-run
 ```
 
-后续实机开发时建议先复用其中的状态定义，再逐步替换导航、视觉和机械臂后端。
+## 实机运行入口
+
+先编译硬件桥：
+
+```bash
+cmake -S apps/unitree_hardware_bridge -B build/unitree_hardware_bridge \
+  -DUNITREE_SDK2_DIR=$PWD/third_party/unitree_sdk2 \
+  -DD1_SDK_DIR=$PWD/third_party/Robot_arm/D1_SDK
+cmake --build build/unitree_hardware_bridge -j
+```
+
+再运行主状态机：
+
+```bash
+python3 -m apps.dogwalk_state_machine \
+  --config configs/task/dogwalk_task.example.json \
+  --backend unitree \
+  --iface enp5s0 \
+  --bridge build/unitree_hardware_bridge/dogwalk_unitree_bridge
+```
+
+## 当前边界
+
+主流程已经实现；实机运行前仍需要现场确认 SLAM 地图、桌前目标点、相机编号、YOLO/TensorRT 模型路径和 D1 机械臂预设角度。
