@@ -1,0 +1,34 @@
+{
+  "experiment": "depth_alignment_for_collaborative_semgauss",
+  "hypothesis": "Independent depth validation of a shared horizontal source alignment reduces semantic loss under second-source pose drift.",
+  "scenes": [
+    {"name":"apartment_0","views":"replica_v1_views","geometry":"replica_v1_rgb_3dgs_v1_feature_stubfix/apartment_0"},
+    {"name":"hotel_0","views":"replica_v1_views","geometry":"replica_v1_rgb_3dgs_v1_feature_stubfix/hotel_0"},
+    {"name":"room_2","views":"replica_v1_views","geometry":"replica_v1_rgb_3dgs_v1_feature_stubfix/room_2"},
+    {"name":"apartment_1","views":"replica_v2_views","geometry":"replica_v2_rgb_3dgs_full/apartment_1_-1"},
+    {"name":"office_0","views":"replica_v2_views","geometry":"replica_v2_rgb_3dgs_full/office_0_-1"},
+    {"name":"room_0","views":"replica_v2_views","geometry":"replica_v2_rgb_3dgs_full/room_0_-1"}
+  ],
+  "split_seed": 112326,
+  "observations_per_source": 16,
+  "classifier_views": 16,
+  "test_views": 16,
+  "dino_size": 384,
+  "feature_dim": 16,
+  "assessment_size": 192,
+  "pose_noise": [
+    {"name":"clean","translation_m":0.0,"yaw_deg":0.0,"seeds":[0]},
+    {"name":"moderate","translation_m":0.12,"yaw_deg":4.0,"seeds":[11,31,71]},
+    {"name":"strong","translation_m":0.30,"yaw_deg":10.0,"seeds":[11,31,71]}
+  ],
+  "geometry_opacity_min": 0.015,
+  "registration": {"yaw_starts_deg":[-10,-5,0,5,10],"iterations":14,"distance_trim":0.75,"validation_min_relative_gain":0.05,"validation_min_absolute_gain_m":0.008,"max_shift_m":0.65,"max_abs_yaw_deg":17},
+  "methods": ["single_source", "uniform", "depth_gate", "icp_unchecked", "icp_validated", "clean_reference"],
+  "primary_metric": "heldout_foreground_miou",
+  "primary_paired_contrast": ["icp_validated", "depth_gate"],
+  "primary_cases": ["moderate", "strong"],
+  "bootstrap": {"unit":"scene", "replicates":10000,"seed":673},
+  "class_candidates": ["wall","floor","ceiling","door","window","cabinet","chair","sofa","table","desk","bed","indoor-plant","lamp","picture","rug","pillow","sink","refrigerator","shelf","blind"],
+  "foreground_exclusions": ["wall","floor","ceiling"],
+  "registration_validation_view_stride": 4
+}

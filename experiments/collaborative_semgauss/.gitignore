@@ -1,0 +1,13 @@
+/cache_*/
+/results*/
+/runtime/
+/simulation/
+/third_party/
+/torch_extensions/
+/weights/
+/scene_assets/
+*.safetensors
+*.npz
+*.ply
+*.mp4
+*.wav

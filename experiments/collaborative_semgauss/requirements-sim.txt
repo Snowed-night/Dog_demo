@@ -1,0 +1,7 @@
+# Python 3.10，MuJoCo 室内任务与视频回放的直接依赖。
+mujoco==3.2.7
+numpy==1.26.4
+opencv-python==4.9.0.80
+Pillow==12.2.0
+scipy==1.15.3
+torch==2.5.1

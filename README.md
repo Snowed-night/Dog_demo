@@ -7,10 +7,11 @@ SLAM 建图/定位 -> 导航到桌前 -> 识别水瓶/水杯 -> 机械臂抓取
 -> 返回原处 -> 放回指定地点
 ```
 
-当前项目分为两条线：
+仓库包含三条开发线：
 
 1. 仿真演示：在 Isaac Sim 中先跑通固定路线、水瓶识别代理和 D1 机械臂抓取画面。
 2. 实机演示：后续在 Go2 + Jetson Orin + MID-360 + D1 机械臂上实现稳定闭环。
+3. 慧行伴侣实验：验证协作语义高斯地图、MuJoCo 室内语义取物和牵绳导盲。
 
 ## 目录结构
 
@@ -19,7 +20,7 @@ apps/          自己写的主线代码和单项测试
 configs/       仿真、SLAM、视觉、抓取等配置样例
 data/          地图、标定、仿真资产占位说明
 docs/          主线项目说明、硬件资料和实施计划
-experiments/   3DGS、YOLO-World、IsaacLab RL 等非主线实验记录
+experiments/   协作语义高斯地图、室内语义任务和其他实验
 scripts/       检查、构建和运行脚本
 third_party/   第三方依赖恢复说明，大仓库本体不上传
 ```
@@ -34,7 +35,8 @@ third_party/   第三方依赖恢复说明，大仓库本体不上传
 | `docs/project_plan.md` | 项目总体流程和里程碑 |
 | `docs/simulation/simulation_plan.md` | 仿真演示方案 |
 | `docs/real_robot/real_robot_plan.md` | 实机演示方案 |
-| `experiments/` | 非主线方案复现记录和取舍说明 |
+| [协作语义高斯地图与慧行伴侣](experiments/collaborative_semgauss/README.md) | 多源建图、相机评测、取物开门、牵绳导盲的代码与复现入口 |
+| `experiments/` | 其他实验的复现记录和取舍说明 |
 | `docs/github_publish_plan.md` | GitHub 上传范围和大依赖恢复方式 |
 | `third_party/README.md` | IsaacLab、Isaac Sim、Unitree SDK2、D1 资源恢复说明 |
 
