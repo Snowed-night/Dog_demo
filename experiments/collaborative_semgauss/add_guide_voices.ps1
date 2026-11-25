@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)] [string] $Video,
     [Parameter(Mandatory)] [string] $Cues,
     [Parameter(Mandatory)] [string] $Output,
-    [Parameter(Mandatory)] [string] $Scratch
+    [Parameter(Mandatory)] [string] $Scratch,
+    [string] $RequestAudio
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,15 +23,19 @@ try {
         $allowed = $next - $start - .035
         if ($allowed -lt .30) { continue }
         $wav = Join-Path $Scratch ('cue_{0:D2}.wav' -f $i)
-        $synthetic.SelectVoice('Microsoft Huihui Desktop')
-        $synthetic.Rate = 0
-        if ($cue.event -ne 'REQUEST') {
-            try { $synthetic.SelectVoice('Microsoft Kangkang') } catch { $synthetic.SelectVoice('Microsoft Huihui Desktop') }
-            $synthetic.Rate = 1
+        if ($cue.event -eq 'REQUEST' -and $RequestAudio) {
+            $wav = $RequestAudio
+        } else {
+            $synthetic.SelectVoice('Microsoft Huihui Desktop')
+            $synthetic.Rate = 0
+            if ($cue.event -ne 'REQUEST') {
+                try { $synthetic.SelectVoice('Microsoft Kangkang') } catch { $synthetic.SelectVoice('Microsoft Huihui Desktop') }
+                $synthetic.Rate = 1
+            }
+            $synthetic.SetOutputToWaveFile($wav)
+            $synthetic.Speak([string]$cue.text)
+            $synthetic.SetOutputToNull()
         }
-        $synthetic.SetOutputToWaveFile($wav)
-        $synthetic.Speak([string]$cue.text)
-        $synthetic.SetOutputToNull()
         $waveLength = [double]::Parse((& ffprobe -v error -show_entries format=duration -of 'csv=p=0' $wav), [Globalization.CultureInfo]::InvariantCulture)
         $parts.Add([pscustomobject]@{ audio_path=$wav; delay_ms=[int][math]::Round(1000 * $start); window_s=$allowed; tempo=[math]::Min(2.0,[math]::Max(1.0,$waveLength / $allowed)) })
     }

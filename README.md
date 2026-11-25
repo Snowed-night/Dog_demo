@@ -31,6 +31,7 @@ third_party/   第三方依赖恢复说明，大仓库本体不上传
 | --- | --- |
 | `apps/dogwalk_state_machine/` | 主状态机，实现导航、识别、抓取、返航、放置 |
 | `apps/unitree_hardware_bridge/` | 实机硬件桥，封装 Unitree SLAM、Go2、D1 机械臂接口 |
+| [从空地图自主取水瓶](experiments/collaborative_semgauss/README.md#从空地图自主取水瓶) | 中文语音触发，激光 SLAM、自主探索、避障、抓取、返航与放置 |
 | `configs/task/dogwalk_task.example.json` | 主任务统一配置 |
 | `docs/project_plan.md` | 项目总体流程和里程碑 |
 | `docs/simulation/simulation_plan.md` | 仿真演示方案 |

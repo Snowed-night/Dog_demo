@@ -124,11 +124,13 @@ def build_model(asset, customize=None):
 class Fetch:
     target_body_name = 'bottle'
     target_geom_prefix = 'bottle_'
+    start_xy = START
+    drop_xy = DROP_XY
 
     def __init__(self, args, model=None):
         self.args = args
         self.model = build_model(args.a1.resolve()) if model is None else model
-        self.robot = A1(self.model, args.policy, START, 0.)
+        self.robot = A1(self.model, args.policy, self.start_xy, 0.)
         self.data = self.robot.data
         root = self.model.body('trunk').id
         robot_bodies = np.zeros(self.model.nbody, dtype=bool)
@@ -352,17 +354,13 @@ class Fetch:
             raise RuntimeError(f'Bottle did not lift clear of table ({lift_height:.3f} m)')
         transport_start = len(self.trace) - 1
         self.stage('RETREAT', lift_height_m=lift_height, carry_pose_error_m=lift_error)
-        self.go(np.array([-.58, .0]), 0., 12., .095, keep_heading=True)
-        self.stage('TURN_HOME')
-        self.go(self.robot.xy, np.pi, 14., .34, keep_heading=True, speed_limit=.20, yaw_limit=.48)
-        self.stage('NAV_TO_HOME')
-        home_error, home_yaw = self.go(START, np.pi, 18., .082, speed_limit=.30, yaw_limit=.55)
+        home_error, home_yaw = self.return_with_bottle()
         min_transport_height = min(row[6] for row in self.trace[transport_start:])
         if min_transport_height < TOP + .025 or np.linalg.norm(self.data.geom('bottle_cap').xpos - self.data.site('grasp_center').xpos) > .07:
             raise RuntimeError('Bottle was lost during return travel')
         self.stage('PLACE', home_dock_error_m=home_error, home_dock_yaw_rad=home_yaw,
                    minimum_transport_height_m=float(min_transport_height))
-        place = np.r_[DROP_XY, TOP + CAP_HEIGHT + .010]
+        place = np.r_[self.drop_xy, TOP + CAP_HEIGHT + .010]
         self.move_arm(place + np.array([0, 0, .040]), .9)
         place_error = self.move_arm(place, .60, .18)
         self.finger_target = 0.
@@ -377,7 +375,7 @@ class Fetch:
             self.tick()
             settle_positions.append(self.bottle)
             supported.append({'drop_surface', 'bottle_body'} in self.contacts())
-        drop_error = float(np.linalg.norm(self.bottle[:2] - DROP_XY))
+        drop_error = float(np.linalg.norm(self.bottle[:2] - self.drop_xy))
         upright = float(self.data.body('bottle').xmat.reshape(3, 3)[2, 2])
         # 接触会产生瞬态速度脉冲。以整秒内的位移范围、支承比例和瓶体姿态检验静止放置。
         drift = float(np.linalg.norm(np.ptp(settle_positions, axis=0)))
@@ -392,6 +390,13 @@ class Fetch:
             for _ in range(22):
                 self.frame()
 
+    def return_with_bottle(self):
+        self.go(np.array([-.58, .0]), 0., 12., .095, keep_heading=True)
+        self.stage('TURN_HOME')
+        self.go(self.robot.xy, np.pi, 14., .34, keep_heading=True, speed_limit=.20, yaw_limit=.48)
+        self.stage('NAV_TO_HOME')
+        return self.go(self.start_xy, np.pi, 18., .082, speed_limit=.30, yaw_limit=.55)
+
     def finish(self, failure):
         if self.video:
             self.video.release()
@@ -405,7 +410,7 @@ class Fetch:
                       robot_environment_contact_ticks=self.environment_contacts, bottle_final_xyz=self.bottle.tolist(),
                       traveled_m=float(np.linalg.norm(np.diff(positions, axis=0), axis=1).sum()),
                       equality_constraints=int(self.model.neq),
-                      pickup_position_xyz=[*PICK_XY, TOP], placement_center_xy=DROP_XY.tolist(),
+                      pickup_position_xyz=[*PICK_XY, TOP], placement_center_xy=self.drop_xy.tolist(),
                       camera_detector='HSV cap + metric depth', grasp='two actuated jaw pads, unbound rigid-body bottle')
         (self.args.output / 'fetch_mission.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 

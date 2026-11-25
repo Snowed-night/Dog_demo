@@ -7,6 +7,7 @@
 | 训练、渲染与检索三维语义地图 | [prepare.py](prepare.py)、[semgauss.py](semgauss.py)、[query_map.py](query_map.py) |
 | 机身相机识别、目标语义清除与长路线巡查 | [run_camera_benchmark.sh](run_camera_benchmark.sh)、[patrol_camera.py](patrol_camera.py)、[annotate_patrol.py](annotate_patrol.py) |
 | 水瓶取物与开门取香蕉 | [home_showcase.py](home_showcase.py)、[banana_door_demo.py](banana_door_demo.py)、[render_home_showcase.py](render_home_showcase.py) |
+| 空地图启动后自主取水瓶 | [online_fetch_demo.py](online_fetch_demo.py)、[online_slam.py](online_slam.py)、[recognize_fetch_voice.ps1](recognize_fetch_voice.ps1) |
 | 慧行伴侣牵绳导盲 | [assistive_guide_demo.py](assistive_guide_demo.py)、[assistive_links.py](assistive_links.py)、[render_assistive_guide.py](render_assistive_guide.py) |
 | 位姿偏差、语义载体与移动物体对照 | [run_robustness_study.sh](run_robustness_study.sh)、[semantic_carrier_suite.py](semantic_carrier_suite.py)、[moved_object_demo.py](moved_object_demo.py) |
 
@@ -28,6 +29,32 @@ export A1_XML=/path/to/mujoco_menagerie/unitree_a1/a1.xml
 export A1_POLICY=/path/to/SimEnv/src/unitree_guide/logs/policy_act_inference_plane.pt
 sim_python=runtime/mujoco/bin/python
 export MUJOCO_GL=egl OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+```
+
+## 从空地图自主取水瓶
+
+新任务在有三道错位门洞的长室内场景运行。输入中文语音后，A1 从起点建立 `8 cm` 分辨率的占据地图。里程计先预测位姿，两层水平激光测距与已观测障碍做局部扫描匹配，再更新空闲和占据证据。前沿规划器选择可通行、能增加可见区域的观测位置，靠近静态障碍时额外由局部测距限停。移动手推车的量测用于停车让行复查，仿真中用独立射线组分离动态返回。
+
+前方只有机载 RGB-D 相机参与物品感知。任务根据蓝色瓶盖、深度和跨视角一致性确认水瓶，近桌前重新检测，随后物理闭合双侧夹爪。A1 带瓶沿自主扫描到的空闲区域规划返航，将瓶放到起点一侧的指定托盘上。语义输出保留瓶与杯的观测点、颜色及标签，并以轻量高斯表示存盘。当前仿真支持识别瓶与杯，完整抓取任务针对水瓶。导航定位采用增量里程计与局部扫描匹配，RGB-D 在本场景使用颜色与深度。
+
+在 Windows 的本实验目录里，将中文语音转写成任务文件。读取麦克风时省略 `-Audio`。复现实验音频可额外提供 `-MakeDemoAudio`，由中文离线合成生成 WAV 再经识别器转写。
+
+```powershell
+./recognize_fetch_voice.ps1 -Audio ./command.wav -Output ./command.json
+```
+
+把 `command.json` 传到运行 MuJoCo 的实验目录。命令也支持以 `--command '去厨房拿水瓶'` 替代语音转写，用于调试。
+
+```bash
+out=simulation/online_fetch
+"$sim_python" online_fetch_demo.py --a1 "$A1_XML" --policy "$A1_POLICY" --output "$out" --command-file command.json
+"$sim_python" render_online_fetch.py --a1 "$A1_XML" --execution "$out"
+```
+
+仿真报告 `fetch_mission.json` 记录出发和返回距离、扫描匹配、停车与接触、检测结果、夹持和落点。地图与轨迹在 `online_replay.npz`，RGB-D 对象级高斯在 `online_semantic_gaussians.npz`。视频在同一画面展示第三视角、机身相机和随时间增长的占据地图。把静音视频和 `video_voice_events.json` 传回 Windows 后，可叠加原始指令 WAV 和机器人语音播报：
+
+```powershell
+./add_guide_voices.ps1 -Video ./online_fetch_silent.mp4 -Cues ./video_voice_events.json -RequestAudio ./command.wav -Output ./online_fetch.mp4 -Scratch ./runtime/voice
 ```
 
 ## 导盲随行引导演示
