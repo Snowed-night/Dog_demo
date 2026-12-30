@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101212">
+  <meta name="description" content="慧行伴侣项目视频库。观看机器狗从空地图开始自主取物、按键开门和牵绳引导，以及真实楼梯和街道路测。">
+  <meta property="og:title" content="慧行伴侣 · Dog Demo 视频展厅">
+  <meta property="og:image" content="https://snowed-night.github.io/Dog_demo/posters/reel.jpg">
+  <meta property="og:type" content="website">
+  <title>慧行伴侣 · Dog Demo 视频展厅</title>
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="preload" href="posters/reel.jpg" as="image">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <a href="#library" class="skip">跳到视频库</a>
+  <header class="top">
+    <nav class="wrap bar" aria-label="主导航">
+      <a class="brand" href="#home" aria-label="Dog Demo 首页">
+        <span class="mark" aria-hidden="true"></span>Dog Demo
+      </a>
+      <div class="links">
+        <a href="#library">视频库</a>
+        <button id="about-button" aria-haspopup="dialog">项目介绍</button>
+        <a class="github" href="https://github.com/Snowed-night/Dog_demo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="home">
+    <section aria-label="精选视频" class="hero">
+      <img id="art" src="posters/reel.jpg" fetchpriority="high" alt="">
+      <div class="wrap hero-inner">
+        <div id="hero-copy" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow"><i></i><span id="feature-label">项目集锦</span></div>
+          <h1 id="feature-title">慧行伴侣</h1>
+          <p id="feature-intro">看机器狗实地行走，在仿真中完成取物与牵绳引导。</p>
+          <button class="primary" id="feature-play">
+            <span class="play"></span><span id="play-label">播放集锦</span><time id="hero-time">00:59</time>
+          </button>
+        </div>
+        <div class="feature-nav" role="group" aria-label="切换精选视频">
+          <div id="feature-tabs"></div>
+          <button id="prev" class="round" aria-label="上一个精选视频"><span class="arrow left"></span></button>
+          <button id="next" class="round" aria-label="下一个精选视频"><span class="arrow"></span></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap library" id="library" aria-labelledby="library-title">
+      <div class="toolbar">
+        <h2 id="library-title">视频库</h2>
+        <div class="filters" id="filters" role="group" aria-label="筛选视频"></div>
+        <label class="search"><span class="magnifier"></span>
+          <input type="search" id="search" aria-label="搜索视频" placeholder="搜索视频" autocomplete="off">
+        </label>
+      </div>
+      <p role="status" id="results" class="sr-only"></p>
+      <div id="grid" class="grid"></div>
+      <div id="empty" hidden>
+        <p>没有找到匹配的视频</p>
+        <button id="reset">查看全部视频</button>
+      </div>
+      <noscript>启用 JavaScript 可筛选和播放视频。也可以<a href="media/reel.mp4">直接观看项目集锦</a>。</noscript>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>慧行伴侣 <b>·</b> Dog Demo</span>
+    <a href="https://github.com/Snowed-night/Dog_demo/tree/main/experiments/collaborative_semgauss" target="_blank" rel="noopener">实验代码与复现说明 ↗</a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="now-playing">
+    <div class="modal-bar">
+      <h2 id="now-playing"></h2>
+      <button class="close" aria-label="关闭播放器" autofocus></button>
+    </div>
+    <div class="screen">
+      <video id="video" controls playsinline preload="none" aria-label="项目视频"></video>
+      <p role="alert" id="error" hidden>当前视频加载失败，<a id="fallback">打开视频文件</a></p>
+    </div>
+    <div class="details">
+      <div class="controls">
+        <div id="views" aria-label="切换拍摄视角" role="group"></div>
+        <div class="tools">
+          <button id="copy">复制链接</button>
+          <a id="source" target="_blank" rel="noopener">查看源码 ↗</a>
+        </div>
+      </div>
+      <p id="summary"></p>
+      <div id="chapters" role="group" aria-label="跳至关键时刻"></div>
+      <div class="up-next">
+        <button id="previous"><span class="arrow left"></span> 上一个</button>
+        <button id="following">下一个 <span class="arrow"></span></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="modal-bar">
+      <h2 id="about-title">关于慧行伴侣</h2>
+      <button class="close" aria-label="关闭项目介绍" autofocus></button>
+    </div>
+    <div class="essay">
+      <p>收到「去厨房拿水瓶」的指令后，机器狗怎样找到桌子、拿起水瓶，再走回出发的位置？Dog Demo 把这个过程拆成感知、导航和抓取三个环节。</p>
+      <h3>从空地图出发</h3>
+      <p>MuJoCo 中的 A1 边走边扫描，用激光测距更新可通行区域。机身相机从多个角度定位瓶盖，夹爪通过物理接触夹起水瓶。演示用合成中文语音触发，往返约 17.65 米。</p>
+      <h3>从物品到语义地图</h3>
+      <p>室内取物仿真用颜色与深度建立对象级地图。另一个实验在 Replica 公寓的三维高斯上融合 DINOv3 视觉特征，用于检索家具和编辑指定实例的语义。</p>
+      <h3>从引导仿真到实地记录</h3>
+      <p>牵绳仿真以挂点间距模拟收紧信号，控制使用者跟随和机器狗等候。实拍视频记录机器狗在走廊、楼梯、街道和障碍场地的运动。完整语音取物闭环在仿真中验证。</p>
+      <a href="https://github.com/Snowed-night/Dog_demo#readme" target="_blank" rel="noopener">阅读项目说明 ↗</a>
+    </div>
+  </dialog>
+</body>
+</html>

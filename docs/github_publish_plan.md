@@ -16,8 +16,13 @@ data/sim_assets/*/README.txt
 docs/
 experiments/
 scripts/
+showcase/
 third_party/README.md
 ```
+
+## 视频展厅
+
+展厅的网页、封面、网页播放版本和集锦字幕位于 `showcase/`。主页 README 预览图位于 `docs/video-gallery.jpg`。发布时从仓库根目录执行 `git subtree push --prefix=showcase origin gh-pages`，GitHub Pages 读取 `gh-pages` 分支根目录。
 
 ## 不直接上传内容
 
